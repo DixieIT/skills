@@ -80,7 +80,7 @@ Good example: `lele-exec/SKILL.md` — the body covers the loop structure and st
 
 ## Tone convention
 
-This repo's skills are written in a consistent voice: **terse, imperative, no filler**. Read `skills/engineering/lele-exec/SKILL.md` and `skills/engineering/to-spec/SKILL.md` — both demonstrate it.
+This repo's skills are written in a consistent voice: **terse, imperative, no filler**. Read `skills/deprecated/lele-exec/SKILL.md` and `skills/engineering/to-spec/SKILL.md` — both demonstrate it.
 
 Rules of thumb:
 

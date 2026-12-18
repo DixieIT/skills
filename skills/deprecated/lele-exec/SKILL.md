@@ -19,6 +19,8 @@ spec → lele -p "<spec>" → verify → if pass: done
 
 ## Step by step
 
+0. **Branch check** — before calling lele, confirm the working tree is NOT on `main`/`master`/`develop` (or the repo's protected/default branch). If it is, create and check out a feature branch first (e.g. `git checkout -b fix/<short-desc>`). Never let lele apply changes directly on a protected branch's working tree, even if uncommitted.
+
 1. **Prepare the call** — the spec is already the prompt. Prepend `create_goal({"objective": "<spec gist>"}); then implement` so lele-goal anchors the session. Append any shared contracts from scratch dir if sub-agents are needed.
 
 2. **Call lele** — `lele -p -a <name> "..."` if a project defines a named agent (e.g. orchestrator), else plain `lele -p "..."`. Capture the session id from the last line.
