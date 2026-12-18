@@ -1,16 +1,11 @@
 ---
 name: ticket-claude
-description: Take a ticket or raw task description end to end — grill it into an issue + sub-issue plan, dispatch each sub-issue to the goal-coder subagent in the background as soon as its spec locks, and keep grilling/dispatching the rest while earlier sub-issues execute. Verify each result yourself when it reports back. Use when the user wants a ticket worked end to end without lele/Herdr, or invokes /ticket-claude.
+description: Take a ticket or raw task description end to end — grill it into an issue + sub-issue plan, dispatch each sub-issue to the goal-coder subagent in the background as soon as its spec locks, and keep grilling/dispatching the rest while earlier sub-issues execute. Verify each result yourself when it reports back. Use when the user wants a ticket worked end to end, or invokes /ticket-claude.
 argument-hint: "<ticket ref, pasted issue, or raw description of the work>"
 disable-model-invocation: true
 ---
 
 Input: $ARGUMENTS
-
-This is `/ticket`'s loop with lele+Herdr swapped for the `goal-coder` subagent
-via the Agent tool. No panes, no `/goal` command, no polling banners —
-dispatch in the background, keep planning, react to task-notifications as
-they land.
 
 ## Loop structure
 
@@ -66,7 +61,3 @@ input → grill into issue + ordered sub-issues (one at a time, with dependencie
 
 7. **Land it, or hand back.** Once every sub-issue is verified: summarize what changed (sub-issue → files → verification result) and ask the user before pushing/opening a PR/merging worktree branches — authorization for that is the same as any other change, dispatching to a subagent doesn't waive it. If a tracker plan was written in step 3, reflect the final state there too (close/resolve verified sub-issues, note anything stuck). If any sub-issue is stuck after 5 rounds, report that clearly instead of declaring the ticket done.
 
-## When NOT to use this
-
-- The whole task is one small, unambiguous change — that's `/quick-fix` or just doing it directly, not a multi-sub-issue plan.
-- You need to watch execution step by step and steer interactively — that's what the pane-based `/ticket` (lele/Herdr) gives you; `goal-coder` runs headless in the background and only reports at the end.
